@@ -121,41 +121,41 @@ h2 {
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Under Construction (0 or 1)</label>
-            <input type="number" class="form-control" name="UNDER_CONSTRUCTION" min="0" max="1" required>
+            <label class="form-label">Is the Property Under Construction?</label>
+            <select class="form-select" name="UNDER_CONSTRUCTION" required><option value="1">Yes</option><option value="0">No</option></select>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">RERA Approved (0 or 1)</label>
-            <input type="number" class="form-control" name="RERA" min="0" max="1" required>
+            <label class="form-label">RERA (Real Estate Regulatory Authority) Approved?</label>
+            <select class="form-select" name="RERA" required><option value="1">Yes</option><option value="0">No</option></select>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">BHK Count</label>
+            <label class="form-label">Number of Bedrooms (BHK Count)</label>
             <input type="number" class="form-control" name="BHK_NO" min="1" max="20" required>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">BHK or RK</label>
+            <label class="form-label">Property Type: BHK (Bedroom, Hall, Kitchen) or RK (Room, Kitchen)</label>
             <select class="form-select" name="BHK_OR_RK" required>
-                <option value="BHK">BHK</option>
-                <option value="RK">RK</option>
+                <option value="BHK">BHK (Bedroom, Hall, Kitchen)</option>
+                <option value="RK">RK (Room, Kitchen)</option>
             </select>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Square Feet</label>
+            <label class="form-label">Property Area (Square Feet)</label>
             <input type="number" class="form-control" name="SQUARE_FT" min="1" max="100000" step="0.01" required>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Ready to Move (0 or 1)</label>
-            <input type="number" class="form-control" name="READY_TO_MOVE" min="0" max="1" required>
+            <label class="form-label">Is the Property Ready to Move In?</label>
+            <select class="form-select" name="READY_TO_MOVE" required><option value="1">Yes</option><option value="0">No</option></select>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Resale (0 or 1)</label>
-            <input type="number" class="form-control" name="RESALE" min="0" max="1" required>
+            <label class="form-label">Is This a Resale Property?</label>
+            <select class="form-select" name="RESALE" required><option value="1">Yes</option><option value="0">No</option></select>
         </div>
 
         <div class="mb-3">
