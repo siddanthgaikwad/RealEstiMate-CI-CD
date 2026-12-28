@@ -2,7 +2,7 @@
 
 Machine-learning web app that estimates house prices from property details using a Decision Tree Regression model served with FastAPI.
 
-Live demo: https://real-esti-mate-ci-cd.vercel.app
+Live demo: https://realestimate.vercel.app
 
 > Predictions are estimates based on historical sample data, not valuations or financial advice. No accuracy metric is claimed here until a reproducible evaluation is recorded.
 
