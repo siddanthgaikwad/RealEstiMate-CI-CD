@@ -1,98 +1,30 @@
 # RealEstiMate-CI-CD 🏡
 
-RealEstiMate is a Machine Learning-powered web application that predicts house prices based on user input. It utilizes a Decision Tree Regression model and is deployed with FastAPI. The project also supports CI/CD workflows for smooth and automated deployment.
+Machine-learning web app that estimates house prices from property details using a Decision Tree Regression model served with FastAPI.
 
-## 🚀 Features
+Live demo: (add after deployment)
 
-- Predict house prices using trained ML models
-- FastAPI-based backend for rapid API development
-- HTML-based user interface using Jinja2 templates
-- Handles user input and predicts price in real-time
-- Input preprocessing with column alignment
-- CI/CD ready (can be integrated with GitHub Actions or similar tools)
+> Predictions are estimates based on historical sample data, not valuations or financial advice. No accuracy metric is claimed here until a reproducible evaluation is recorded.
 
-## 🧠 Model Overview
+## Features
+- FastAPI + Jinja2 web form
+- Decision Tree Regression model (`decision_tree_model.pkl`) with saved feature columns
+- Input validation for category, binary, area and coordinate fields
+- Docker support for local/container runs
 
-- Model: Decision Tree Regressor
-- Trained on real estate data with features such as:
-  - Area in sq. ft
-  - Number of BHKs
-  - Location coordinates (latitude, longitude)
-  - RERA and resale status
-  - Construction status and posting details
+## Run locally
+Python 3.12 recommended.
+```bash
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+Open http://127.0.0.1:8000
 
-## 🗂️ Project Structure
+## Deployment notes
+Prepared for Vercel Python serverless (`api/index.py`, `.python-version` 3.12). Heavy training files (CSVs, notebook, logo, Dockerfile, Jenkinsfile) are excluded from the function bundle via `vercel.json`; model pickle and template are included.
 
-RealEstiMate-CI-CD/
-├── main.py # FastAPI app with prediction logic
-├── HousePricePrediction.ipynb # Model training and evaluation
-├── decision_tree_model.pkl # Trained ML model
-├── model_columns.pkl # Feature columns used for training
-├── Train.csv / Test.csv # Datasets
-├── templates/
-│ └── form.html # Web form for user input
+## CI/CD honesty note
+The existing `Jenkinsfile` currently clones another owner's repository and pushes to another DockerHub account. It is retained as a pipeline example only and must be rewritten to this repository/registry and actually run before claiming Jenkins CI/CD for this deployment. Vercel deployment, once live, is Git-based auto-deploy, not Jenkins.
 
-
-
-## ⚙️ How to Run Locally
-
-1. **Install dependencies**  
-   Make sure you have Python 3.8+ and install packages:
-   ```bash
-   pip install -r requirements.txt
-2. Start the FastAPI app
-   uvicorn main:app --reload
-3. Visit in browser
-   Open http://127.0.0.1:8000 to access the prediction form.
-
-📦 Sample Input Fields
-POSTED_BY: Owner / Dealer / Builder
-
-UNDER_CONSTRUCTION: 0 or 1
-
-RERA: 0 or 1
-
-BHK_NO: Number of bedrooms
-
-BHK_OR_RK: BHK or RK
-
-SQUARE_FT: Total area
-
-READY_TO_MOVE: 0 or 1
-
-RESALE: 0 or 1
-
-LATITUDE and LONGITUDE: Location coordinates
-
-
-
-🔄 CI/CD (Optional Integration)
-This project can be integrated with CI/CD tools like:
-
-GitHub Actions
-
-Jenkins
-
-Docker 
-
-Pipeline can include:
-
-Linting and testing the FastAPI code
-
-Re-training and evaluating the model
-
-Automatic deployment after successful commit
-
-
-
-📌 Requirements
-
-Python 3.8+
-
-FastAPI
-
-Pandas
-
-Joblib
-
-Uvicorn
+## Inputs
+POSTED_BY (Owner/Dealer/Builder), construction/RERA/ready-to-move/resale flags, BHK count, BHK/RK, square feet, latitude and longitude.

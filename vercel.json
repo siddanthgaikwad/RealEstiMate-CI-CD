@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "excludeFiles": "{Train.csv,Test.csv,sample_submission.csv,HousePricePrediction.ipynb,Dockerfile,Jenkinsfile,templates/RealEstiMate-logo.png}"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index.py" }]
+}
