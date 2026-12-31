@@ -34,7 +34,6 @@
       }
       input[type="text"],
 input[type="number"],
-input[type="float"],
 select {
     width: 100%;
     padding: 10px;
@@ -99,7 +98,7 @@ h2 {
 
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top justify-content-center">
     <div class="container-fluid justify-content-center">
-        <a class="navbar-brand mx-auto text-center" href="#" style="font-weight: 800; font-size: 1.8rem;">
+        <a class="navbar-brand mx-auto text-center" href="/" style="font-weight: 800; font-size: 1.8rem;">
             🏠 RealEstimate — House Price Estimator
         </a>
     </div>
@@ -172,6 +171,11 @@ h2 {
     </form>
 
     <p style="text-align:center;font-size:.9rem">Estimate only, based on historical sample data. Not a valuation or financial advice.</p>
+    {% if error %}
+        <div class="alert alert-danger" role="alert" style="text-align:center">
+            {{ error }}
+        </div>
+    {% endif %}
     {% if prediction %}
         <div class="prediction">
             {{ prediction }}
